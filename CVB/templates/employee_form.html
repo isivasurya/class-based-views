@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Form</title>
+</head>
+<body>
+  <h2>{{ view.object|default:"Add New Employee" }}</h2>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <label for="id_name">Name:</label><br>
+    <input type="text" name="name" id="id_name" value="{{ form.name.value|default_if_none:'' }}"><br><br>
+
+    <label for="id_role">Role:</label><br>
+    <input type="text" name="role" id="id_role" value="{{ form.role.value|default_if_none:'' }}"><br><br>
+
+    <label for="id_salary">Salary:</label><br>
+    <input type="number" step="0.01" name="salary" id="id_salary" value="{{ form.salary.value|default_if_none:'' }}"><br><br>
+
+    <button type="submit">Save</button>
+  </form>
+
+  <br>
+  <a href="{% url 'employee_list' %}">Back to List</a>
+</body>
+</html>
